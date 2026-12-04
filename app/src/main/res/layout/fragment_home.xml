@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingBottom="130dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="@drawable/header" android:orientation="vertical"
+            android:paddingBottom="26dp" android:paddingHorizontal="24dp" android:paddingTop="24dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Salam 👋" android:textColor="#CCFFFFFF" android:textSize="16sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginBottom="18dp" android:layout_marginTop="4dp" android:text="Fin 7atitha ?"
+                android:textColor="#FFFFFF" android:textSize="34sp" android:textStyle="bold" />
+            <TextView android:id="@+id/fake" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:background="@drawable/pill" android:padding="17dp"
+                android:text="🔍  Passeport, clés, chargeur…" android:textColor="#6B6C8A" android:textSize="16sp" />
+        </LinearLayout>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginStart="22dp" android:layout_marginTop="26dp" android:text="Derniers ajoutés"
+            android:textColor="@color/ink" android:textSize="21sp" android:textStyle="bold" />
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:clipToPadding="false" android:nestedScrollingEnabled="false"
+            android:paddingHorizontal="22dp" android:paddingTop="14dp" />
+        <TextView android:id="@+id/empty" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:paddingHorizontal="22dp" android:paddingTop="10dp"
+            android:text="Aucun objet pour l’instant. Appuie sur + pour ajouter le premier."
+            android:textColor="@color/mut" android:visibility="gone" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginStart="22dp" android:layout_marginTop="24dp" android:text="Par pièce"
+            android:textColor="@color/ink" android:textSize="21sp" android:textStyle="bold" />
+        <com.google.android.material.chip.ChipGroup android:id="@+id/rooms" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:paddingHorizontal="22dp" android:paddingTop="12dp" />
+    </LinearLayout>
+</ScrollView>

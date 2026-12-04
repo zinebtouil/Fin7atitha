@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="@drawable/header" android:orientation="vertical"
+            android:paddingBottom="24dp" android:paddingHorizontal="20dp" android:paddingTop="16dp">
+            <TextView android:id="@+id/back" android:layout_width="44dp" android:layout_height="44dp"
+                android:gravity="center" android:text="←" android:textColor="#FFFFFF" android:textSize="26sp" />
+            <TextView android:id="@+id/nom" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" android:textColor="#FFFFFF" android:textSize="32sp" android:textStyle="bold" />
+            <TextView android:id="@+id/date" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="#CCFFFFFF" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="20dp">
+            <com.google.android.material.imageview.ShapeableImageView android:id="@+id/img"
+                android:layout_width="match_parent" android:layout_height="240dp" android:background="#DDE1FF"
+                app:shapeAppearanceOverlay="@style/Round" android:contentDescription="Photo de l’objet" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp"
+                android:text="Où le trouver" android:textColor="@color/ink" android:textSize="20sp" android:textStyle="bold" />
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:gravity="center_vertical">
+                <TextView android:id="@+id/piece" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:background="@drawable/pill" android:backgroundTint="@color/sun" android:paddingHorizontal="18dp"
+                    android:paddingVertical="10dp" android:textColor="@color/ink" android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingHorizontal="10dp"
+                    android:text="›" android:textColor="@color/ink" android:textStyle="bold" />
+                <TextView android:id="@+id/emp" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:background="@drawable/pill" android:backgroundTint="@color/blue" android:paddingHorizontal="18dp"
+                    android:paddingVertical="10dp" android:textColor="#FFFFFF" android:textStyle="bold" />
+            </LinearLayout>
+            <TextView android:id="@+id/cat" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="14dp" android:textColor="@color/mut" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/edit" android:layout_width="match_parent"
+                android:layout_height="60dp" android:layout_marginTop="24dp" android:text="Modifier" app:cornerRadius="20dp" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/del"
+                style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent"
+                android:layout_height="60dp" android:layout_marginTop="8dp" android:text="Supprimer"
+                android:textColor="@color/red" app:cornerRadius="20dp" app:strokeColor="@color/red" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

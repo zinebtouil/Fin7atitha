@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="28dp" android:paddingTop="72dp">
+        <TextView android:layout_width="92dp" android:layout_height="92dp" android:background="@drawable/pill"
+            android:backgroundTint="@color/sun" android:gravity="center" android:rotation="-8"
+            android:text="🏠" android:textSize="48sp" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="28dp" android:text="Fin 7atitha ?" android:textColor="@color/ink"
+            android:textSize="36sp" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginBottom="32dp" android:layout_marginTop="6dp"
+            android:text="Ne cherche plus jamais où tu as rangé tes affaires." android:textColor="@color/mut" />
+        <com.google.android.material.textfield.TextInputLayout android:id="@+id/nomL"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp" android:hint="Nom" android:visibility="gone">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/nom"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textPersonName" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:hint="Email">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/email"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textEmailAddress" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:hint="Mot de passe" app:endIconMode="password_toggle">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/mdp"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textPassword" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.button.MaterialButton android:id="@+id/btn" android:layout_width="match_parent"
+            android:layout_height="60dp" android:layout_marginTop="24dp" android:text="Se connecter" app:cornerRadius="20dp" />
+        <Button android:id="@+id/toggle" style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Créer un compte" />
+    </LinearLayout>
+</ScrollView>

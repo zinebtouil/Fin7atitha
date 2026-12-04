@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@drawable/header" android:orientation="vertical"
+        android:paddingBottom="24dp" android:paddingHorizontal="24dp" android:paddingTop="20dp">
+        <TextView android:id="@+id/greet" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Salam 👋" android:textColor="#CCFFFFFF" android:visibility="gone" />
+        <TextView android:id="@+id/title" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="#FFFFFF" android:textSize="32sp" android:textStyle="bold" />
+        <TextView android:id="@+id/fake" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:background="@drawable/pill" android:padding="16dp"
+            android:text="🔍  Passeport, clés, chargeur…" android:textColor="#6B6C8A" android:visibility="gone" />
+        <EditText android:id="@+id/q" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:background="@drawable/pill" android:hint="🔍  Tape un nom d’objet"
+            android:inputType="text" android:padding="16dp" android:textColor="#17183B"
+            android:textColorHint="#6B6C8A" android:visibility="gone" />
+    </LinearLayout>
+    <HorizontalScrollView android:id="@+id/scroll" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:paddingHorizontal="20dp" android:paddingTop="14dp"
+        android:scrollbars="none" android:visibility="gone">
+        <com.google.android.material.chip.ChipGroup android:id="@+id/chips" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" app:selectionRequired="false" app:singleLine="true"
+            app:singleSelection="true" />
+    </HorizontalScrollView>
+    <TextView android:id="@+id/section" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginStart="20dp" android:layout_marginTop="24dp" android:text="Derniers ajoutés"
+        android:textColor="@color/ink" android:textSize="20sp" android:textStyle="bold" android:visibility="gone" />
+    <TextView android:id="@+id/empty" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:padding="32dp" android:textColor="@color/mut" android:visibility="gone" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv" android:layout_width="match_parent"
+        android:layout_height="match_parent" android:clipToPadding="false" android:paddingBottom="120dp"
+        android:paddingHorizontal="20dp" android:paddingTop="14dp" />
+    <TextView android:id="@+id/section2" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginStart="20dp" android:layout_marginTop="16dp" android:text="Par pièce"
+        android:textColor="@color/ink" android:textSize="20sp" android:textStyle="bold" android:visibility="gone" />
+    <HorizontalScrollView android:id="@+id/scroll2" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:paddingHorizontal="20dp" android:paddingTop="12dp"
+        android:scrollbars="none" android:visibility="gone">
+        <com.google.android.material.chip.ChipGroup android:id="@+id/chipsHome" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" app:singleLine="true" />
+    </HorizontalScrollView>
+</LinearLayout>
