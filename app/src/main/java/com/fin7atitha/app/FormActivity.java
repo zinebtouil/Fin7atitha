@@ -208,7 +208,7 @@ public class FormActivity extends AppCompatActivity {
         gp = findViewById(R.id.gp); ge = findViewById(R.id.ge); gc = findViewById(R.id.gc);
         findViewById(R.id.back).setOnClickListener(v -> finish());
         ObjAdapter.show(img, null);
-        fill(gp, Db.PIECES);
+        fill(gp, db.nomsPieces());
         fill(gc, Db.CATS);
         gp.setOnCheckedStateChangeListener((g, ids) -> {
             String p = val(gp);

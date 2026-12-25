@@ -31,7 +31,7 @@ public class Db extends SQLiteOpenHelper {
     private final int uid;
 
     public Db(Context c) {
-        super(c, "fin7atitha.db", null, 5);
+        super(c, "fin7atitha.db", null, 6);
         uid = c.getSharedPreferences("session", Context.MODE_PRIVATE).getInt("uid", 0);
     }
 
@@ -41,6 +41,7 @@ public class Db extends SQLiteOpenHelper {
                 + "emplacement TEXT, categorie TEXT, photo TEXT, date INTEGER, "
                 + "favori INTEGER DEFAULT 0, note TEXT, prete_a TEXT, prete_date INTEGER DEFAULT 0, user_id INTEGER DEFAULT 0, lat REAL, lon REAL)");
         piecesEtUtilisateurs(d);
+        tablePiecesPerso(d);
         // Données de démonstration pour découvrir les nouvelles fonctionnalités.
         ContentValues passeport = new ContentValues();
         passeport.put("nom", "Passeport"); passeport.put("piece", "Chambre");
@@ -68,6 +69,12 @@ public class Db extends SQLiteOpenHelper {
             d.execSQL("ALTER TABLE objet ADD COLUMN lat REAL");
             d.execSQL("ALTER TABLE objet ADD COLUMN lon REAL");
         }
+        if (ancienne < 6) tablePiecesPerso(d);
+    }
+
+    /** Pièces ajoutées par les utilisateurs : chacun a les siennes. */
+    private void tablePiecesPerso(SQLiteDatabase d) {
+        d.execSQL("CREATE TABLE IF NOT EXISTS piece_perso(user_id INTEGER, nom TEXT, emoji TEXT, UNIQUE(user_id, nom))");
     }
 
     private void piecesEtUtilisateurs(SQLiteDatabase d) {
@@ -129,10 +136,12 @@ public class Db extends SQLiteOpenHelper {
     }
 
     // ---------- Pièces ----------
-    /** Liste des pièces : chaque élément est {nom, emoji}. */
+    /** Pièces de base puis pièces de l'utilisateur : chaque élément est {nom, emoji}. */
     public List<String[]> pieces() {
         List<String[]> l = new ArrayList<>();
-        try (Cursor c = getReadableDatabase().rawQuery("SELECT nom, emoji FROM piece ORDER BY id", null)) {
+        for (int i = 0; i < PIECES.length; i++) l.add(new String[]{PIECES[i], EMOJIS[i]});
+        try (Cursor c = getReadableDatabase().rawQuery(
+                "SELECT nom, emoji FROM piece_perso WHERE user_id=" + uid + " ORDER BY rowid", null)) {
             while (c.moveToNext()) l.add(new String[]{c.getString(0), c.getString(1)});
         }
         return l;
@@ -146,12 +155,15 @@ public class Db extends SQLiteOpenHelper {
     }
 
     public void ajouterPiece(String nom, String emoji) {
+        for (String p : PIECES) if (p.equalsIgnoreCase(nom)) return;
         ContentValues v = new ContentValues();
-        v.put("nom", nom); v.put("emoji", emoji);
-        getWritableDatabase().insertWithOnConflict("piece", null, v, SQLiteDatabase.CONFLICT_IGNORE);
+        v.put("user_id", uid); v.put("nom", nom); v.put("emoji", emoji);
+        getWritableDatabase().insertWithOnConflict("piece_perso", null, v, SQLiteDatabase.CONFLICT_IGNORE);
     }
 
-    public void supprimerPiece(String nom) { getWritableDatabase().delete("piece", "nom=?", new String[]{nom}); }
+    public void supprimerPiece(String nom) {
+        getWritableDatabase().delete("piece_perso", "user_id=" + uid + " AND nom=?", new String[]{nom});
+    }
 
     // ---------- Objets : écriture ----------
     private ContentValues cv(Obj o) {

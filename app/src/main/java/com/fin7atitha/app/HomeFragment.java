@@ -14,7 +14,6 @@ import com.google.android.material.chip.ChipGroup;
 import java.util.List;
 
 public class HomeFragment extends Fragment {
-    private static final String[] EM = {"🛏️", "🍳", "🛋️", "💻", "🛁"};
     private Db db;
     private RecyclerView rv, favRv;
     private View empty, favTitle;
@@ -45,10 +44,10 @@ public class HomeFragment extends Fragment {
         rv.setLayoutManager(new LinearLayoutManager(getContext(), LinearLayoutManager.HORIZONTAL, false));
         v.findViewById(R.id.fake).setOnClickListener(x -> ((MainActivity) requireActivity()).openSearch());
         ChipGroup g = v.findViewById(R.id.rooms);
-        for (int k = 0; k < Db.PIECES.length; k++) {
-            final String p = Db.PIECES[k];
+        for (String[] piece : db.pieces()) {
+            final String p = piece[0];
             Chip ch = (Chip) i.inflate(R.layout.chip, g, false);
-            ch.setText(EM[k] + " " + p);
+            ch.setText(piece[1] + " " + p);
             ch.setCheckable(false);
             ch.setOnClickListener(x -> ((MainActivity) requireActivity()).openRooms(p));
             g.addView(ch);
