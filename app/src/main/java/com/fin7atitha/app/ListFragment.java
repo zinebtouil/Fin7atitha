@@ -20,6 +20,8 @@ import java.util.List;
 public class ListFragment extends Fragment {
     public static String pendingRoom;
     private String mode, filter;
+    private String searchFilter = "tous", sort = "recent";
+    private TextView sortView;
     private RecyclerView rv;
     private TextView empty;
     private EditText q;
@@ -40,7 +42,13 @@ public class ListFragment extends Fragment {
         db = new Db(requireContext());
         TextView title = v.findViewById(R.id.title);
         q = v.findViewById(R.id.q);
+        if (requireContext().getSharedPreferences("prefs", android.content.Context.MODE_PRIVATE).getBoolean("arabic", false)) {
+            v.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+            title.setText(mode.equals("search") ? "بحث" : mode.equals("rooms") ? "منزلي" : "الفئات");
+            q.setHint("🔍 اكتب اسم الغرض");
+        }
         empty = v.findViewById(R.id.empty);
+        sortView = v.findViewById(R.id.sort);
         rv = v.findViewById(R.id.rv);
         boolean home = mode.equals("home");
 
@@ -69,10 +77,29 @@ public class ListFragment extends Fragment {
             rv.setLayoutManager(new LinearLayoutManager(getContext()));
         }
 
-        title.setText(home ? "Fin 7atitha ?" : mode.equals("search") ? "Chercher" : mode.equals("rooms") ? "Ma maison" : "Catégories");
+        boolean arabicUi = requireContext().getSharedPreferences("prefs", android.content.Context.MODE_PRIVATE).getBoolean("arabic", false);
+        title.setText(arabicUi ? (home ? "فين حطيتها ؟" : mode.equals("search") ? "بحث" : mode.equals("rooms") ? "منزلي" : "الفئات")
+                : home ? "Fin 7atitha ?" : mode.equals("search") ? "Chercher" : mode.equals("rooms") ? "Ma maison" : "Catégories");
 
         if (mode.equals("search")) {
             q.setVisibility(View.VISIBLE);
+            v.findViewById(R.id.searchFilters).setVisibility(View.VISIBLE);
+            sortView.setVisibility(View.VISIBLE);
+            ChipGroup searchChips = v.findViewById(R.id.searchChips);
+            String[] labels = {"Tous", "⭐ Favoris", "🤝 Prêtés"};
+            String[] keys = {"tous", "fav", "pret"};
+            for (int j=0;j<labels.length;j++) {
+                Chip ch = (Chip) i.inflate(R.layout.chip, searchChips, false);
+                ch.setText(labels[j]); ch.setCheckable(true); searchChips.addView(ch);
+                if (j==0) ch.setChecked(true);
+                final String key=keys[j];
+                ch.setOnClickListener(x -> { searchFilter=key; refresh(); });
+            }
+            sortView.setOnClickListener(x -> {
+                sort = sort.equals("recent") ? "az" : sort.equals("az") ? "piece" : "recent";
+                sortView.setText("Trier : " + (sort.equals("recent") ? "Récents" : sort.equals("az") ? "A–Z" : "Pièce"));
+                refresh();
+            });
             q.addTextChangedListener(new TextWatcher() {
                 public void beforeTextChanged(CharSequence a, int b, int c, int d) { }
                 public void onTextChanged(CharSequence a, int b, int c, int d) { }
@@ -106,7 +133,7 @@ public class ListFragment extends Fragment {
         String k = q.getText().toString().trim();
         boolean home = mode.equals("home");
         if (home) l = db.derniers(5);
-        else if (mode.equals("search")) l = k.isEmpty() ? db.tous() : db.rechercher(k);
+        else if (mode.equals("search")) l = db.rechercher(k, searchFilter, sort);
         else if (mode.equals("rooms")) l = filter == null ? db.tous() : db.parPiece(filter);
         else l = filter == null ? db.tous() : db.parCategorie(filter);
         rv.setAdapter(new ObjAdapter(l, home));

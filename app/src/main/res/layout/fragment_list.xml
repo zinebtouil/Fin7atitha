@@ -24,6 +24,10 @@
             android:layout_height="wrap_content" app:selectionRequired="false" app:singleLine="true"
             app:singleSelection="true" />
     </HorizontalScrollView>
+    <HorizontalScrollView android:id="@+id/searchFilters" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="16dp" android:paddingTop="10dp" android:scrollbars="none" android:visibility="gone">
+        <com.google.android.material.chip.ChipGroup android:id="@+id/searchChips" android:layout_width="wrap_content" android:layout_height="wrap_content" app:singleLine="true" app:singleSelection="true" />
+    </HorizontalScrollView>
+    <TextView android:id="@+id/sort" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="end" android:paddingHorizontal="22dp" android:paddingTop="8dp" android:text="Trier : Récents" android:textColor="@color/blue" android:visibility="gone" />
     <TextView android:id="@+id/section" android:layout_width="wrap_content" android:layout_height="wrap_content"
         android:layout_marginStart="20dp" android:layout_marginTop="24dp" android:text="Derniers ajoutés"
         android:textColor="@color/ink" android:textSize="20sp" android:textStyle="bold" android:visibility="gone" />

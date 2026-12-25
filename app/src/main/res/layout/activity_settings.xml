@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/header" android:orientation="vertical"
+            android:paddingHorizontal="20dp" android:paddingTop="16dp" android:paddingBottom="26dp">
+            <TextView android:id="@+id/back" android:layout_width="44dp" android:layout_height="44dp"
+                android:gravity="center" android:text="←" android:textColor="#FFFFFF" android:textSize="26sp" />
+            <TextView android:id="@+id/titre" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#FFFFFF" android:textSize="34sp" android:textStyle="bold" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="20dp" android:paddingBottom="32dp">
+            <TextView android:id="@+id/tCompte" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:layout_marginBottom="8dp"
+                android:textColor="@color/sun" android:textSize="16sp" android:textStyle="bold" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/card_bg" android:orientation="vertical" android:padding="8dp">
+                <TextView android:id="@+id/profil" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:gravity="center_vertical"
+                    android:paddingHorizontal="12dp" android:textColor="@color/ink" android:textSize="16sp"
+                    android:background="?android:attr/selectableItemBackground" />
+                <TextView android:id="@+id/mdp" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:gravity="center_vertical"
+                    android:paddingHorizontal="12dp" android:textColor="@color/ink" android:textSize="16sp"
+                    android:background="?android:attr/selectableItemBackground" />
+                <TextView android:id="@+id/logout" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:gravity="center_vertical"
+                    android:paddingHorizontal="12dp" android:textColor="@color/ink" android:textSize="16sp"
+                    android:background="?android:attr/selectableItemBackground" />
+            </LinearLayout>
+            <TextView android:id="@+id/tPref" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:layout_marginBottom="8dp"
+                android:textColor="@color/sun" android:textSize="16sp" android:textStyle="bold" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/card_bg" android:orientation="vertical" android:padding="8dp">
+                <TextView android:id="@+id/langue" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:gravity="center_vertical"
+                    android:paddingHorizontal="12dp" android:textColor="@color/ink" android:textSize="16sp"
+                    android:background="?android:attr/selectableItemBackground" />
+                <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/rappel" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:minHeight="52dp" android:paddingHorizontal="12dp" android:textColor="@color/ink" android:textSize="16sp" />
+                <TextView android:id="@+id/delaiTitre" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="12dp" android:paddingTop="8dp"
+                    android:textColor="@color/mut" />
+                <com.google.android.material.chip.ChipGroup android:id="@+id/delai" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="12dp" />
+            </LinearLayout>
+            <TextView android:id="@+id/tData" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:layout_marginBottom="8dp"
+                android:textColor="@color/sun" android:textSize="16sp" android:textStyle="bold" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/card_bg" android:orientation="vertical" android:padding="8dp">
+                <TextView android:id="@+id/save" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:gravity="center_vertical"
+                    android:paddingHorizontal="12dp" android:textColor="@color/ink" android:textSize="16sp"
+                    android:background="?android:attr/selectableItemBackground" />
+                <TextView android:id="@+id/restore" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:gravity="center_vertical"
+                    android:paddingHorizontal="12dp" android:textColor="@color/ink" android:textSize="16sp"
+                    android:background="?android:attr/selectableItemBackground" />
+                <TextView android:id="@+id/csv" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:gravity="center_vertical"
+                    android:paddingHorizontal="12dp" android:textColor="@color/ink" android:textSize="16sp"
+                    android:background="?android:attr/selectableItemBackground" />
+            </LinearLayout>
+            <TextView android:id="@+id/tAbout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:layout_marginBottom="8dp"
+                android:textColor="@color/sun" android:textSize="16sp" android:textStyle="bold" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/card_bg" android:orientation="vertical" android:padding="8dp">
+                <TextView android:id="@+id/about" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:gravity="center_vertical"
+                    android:paddingHorizontal="12dp" android:textColor="@color/ink" android:textSize="16sp"
+                    android:background="?android:attr/selectableItemBackground" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

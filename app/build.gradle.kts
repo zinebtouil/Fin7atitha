@@ -40,6 +40,10 @@ dependencies {
     implementation("androidx.recyclerview:recyclerview:1.3.2")
 
     implementation("androidx.fragment:fragment:1.8.5")
+    // IA : reconnaissance d'image (hors ligne)
+    implementation("com.google.mlkit:image-labeling:17.0.9")
+    // Rappel quotidien des prêts
+    implementation("androidx.work:work-runtime:2.10.1")
     implementation(libs.activity.ktx)
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)

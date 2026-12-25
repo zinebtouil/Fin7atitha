@@ -20,23 +20,38 @@
             <com.google.android.material.button.MaterialButton android:id="@+id/photo"
                 style="@style/Widget.Material3.Button.TonalButton" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="📷  Prendre une photo" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/galerie"
+                style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="🖼️  Choisir depuis la galerie" />
             <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:layout_marginTop="16dp" android:hint="Nom (ex. Passeport)">
                 <com.google.android.material.textfield.TextInputEditText android:id="@+id/nom"
                     android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textCapSentences" />
             </com.google.android.material.textfield.TextInputLayout>
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp"
-                android:text="Pièce" android:textColor="@color/ink" android:textStyle="bold" />
-            <com.google.android.material.chip.ChipGroup android:id="@+id/gp" android:layout_width="match_parent"
-                android:layout_height="wrap_content" app:singleSelection="true" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"
-                android:text="Emplacement" android:textColor="@color/ink" android:textStyle="bold" />
-            <com.google.android.material.chip.ChipGroup android:id="@+id/ge" android:layout_width="match_parent"
-                android:layout_height="wrap_content" app:singleSelection="true" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"
-                android:text="Catégorie" android:textColor="@color/ink" android:textStyle="bold" />
-            <com.google.android.material.chip.ChipGroup android:id="@+id/gc" android:layout_width="match_parent"
-                android:layout_height="wrap_content" app:singleSelection="true" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp"
+                android:background="@drawable/card_bg" android:orientation="vertical" android:padding="16dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🏠  Pièce" android:textColor="@color/ink" android:textStyle="bold" />
+                <com.google.android.material.chip.ChipGroup android:id="@+id/gp" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" app:singleSelection="true" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                    android:text="📍  Emplacement" android:textColor="@color/ink" android:textStyle="bold" />
+                <com.google.android.material.chip.ChipGroup android:id="@+id/ge" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" app:singleSelection="true" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                    android:text="🗂️  Catégorie" android:textColor="@color/ink" android:textStyle="bold" />
+                <com.google.android.material.chip.ChipGroup android:id="@+id/gc" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" app:singleSelection="true" />
+            </LinearLayout>
+            <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:hint="Notes (facultatif)">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/note" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textCapSentences|textMultiLine" android:minLines="2" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/isLoaned" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Prêté ?" />
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/loanLayout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:hint="Prêté à qui ?" android:visibility="gone">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/loanTo" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textCapWords" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.button.MaterialButton android:id="@+id/position"
+                style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="📍  Mémoriser le lieu" />
             <TextView android:id="@+id/err" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginTop="12dp" android:textColor="@color/red" />
             <com.google.android.material.button.MaterialButton android:id="@+id/save" android:layout_width="match_parent"

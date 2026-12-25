@@ -5,18 +5,60 @@
         android:orientation="vertical" android:paddingBottom="130dp">
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:background="@drawable/header" android:orientation="vertical"
-            android:paddingBottom="26dp" android:paddingHorizontal="24dp" android:paddingTop="24dp">
+            android:paddingBottom="22dp" android:paddingHorizontal="24dp" android:paddingTop="24dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:text="Salam 👋" android:textColor="#E6FFFFFF" android:textSize="18sp" />
+            <TextView android:id="@+id/settings" android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/tile" android:gravity="center" android:text="⚙️" android:textSize="22sp" />
+            </LinearLayout>
+            <TextView android:id="@+id/homeTitle" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp" android:layout_marginTop="14dp" android:text="Fin 7atitha ?"
+                android:textColor="#FFFFFF" android:textSize="40sp" android:textStyle="bold" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="Salam 👋" android:textColor="#CCFFFFFF" android:textSize="16sp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_marginBottom="18dp" android:layout_marginTop="4dp" android:text="Fin 7atitha ?"
-                android:textColor="#FFFFFF" android:textSize="34sp" android:textStyle="bold" />
+                android:layout_marginBottom="20dp" android:text="Tes affaires, toujours à portée de main."
+                android:textColor="#CCFFFFFF" android:textSize="15sp" />
             <TextView android:id="@+id/fake" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:background="@drawable/pill" android:padding="17dp"
-                android:text="🔍  Passeport, clés, chargeur…" android:textColor="#6B6C8A" android:textSize="16sp" />
+                android:text="🔍  Passeport, clés, chargeur…" android:textColor="#6B6C8A" android:textSize="16sp" android:elevation="6dp" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" android:orientation="horizontal">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:layout_marginEnd="10dp" android:background="@drawable/tile" android:orientation="vertical"
+                    android:gravity="center" android:paddingVertical="12dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="📦" android:textSize="20sp" />
+                    <TextView android:id="@+id/nb1" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="0" android:textColor="#FFFFFF" android:textSize="26sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/lb1" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Objets" android:textColor="#D9FFFFFF" android:textSize="13sp" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:layout_marginEnd="10dp" android:background="@drawable/tile" android:orientation="vertical"
+                    android:gravity="center" android:paddingVertical="12dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="⭐" android:textSize="20sp" />
+                    <TextView android:id="@+id/nb2" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="0" android:textColor="#FFFFFF" android:textSize="26sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/lb2" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Favoris" android:textColor="#D9FFFFFF" android:textSize="13sp" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                     android:background="@drawable/tile" android:orientation="vertical"
+                    android:gravity="center" android:paddingVertical="12dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="🤝" android:textSize="20sp" />
+                    <TextView android:id="@+id/nb3" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="0" android:textColor="#FFFFFF" android:textSize="26sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/lb3" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Prêtés" android:textColor="#D9FFFFFF" android:textSize="13sp" />
+                </LinearLayout>
+            </LinearLayout>
         </LinearLayout>
+        <TextView android:id="@+id/favTitle" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginStart="22dp" android:layout_marginTop="20dp" android:text="⭐ Favoris" android:textColor="@color/ink" android:textSize="21sp" android:textStyle="bold" />
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/favRv" android:layout_width="match_parent" android:layout_height="wrap_content" android:nestedScrollingEnabled="false" android:paddingHorizontal="22dp" android:paddingTop="10dp" />
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_marginStart="22dp" android:layout_marginTop="26dp" android:text="Derniers ajoutés"
+            android:layout_marginStart="22dp" android:layout_marginTop="20dp" android:text="Derniers ajoutés"
             android:textColor="@color/ink" android:textSize="21sp" android:textStyle="bold" />
         <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:clipToPadding="false" android:nestedScrollingEnabled="false"

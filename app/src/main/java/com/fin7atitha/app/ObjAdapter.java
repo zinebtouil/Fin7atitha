@@ -69,7 +69,7 @@ public class ObjAdapter extends RecyclerView.Adapter<ObjAdapter.H> {
 
     @Override public void onBindViewHolder(@NonNull H h, int i) {
         Obj o = l.get(i);
-        h.nom.setText(o.nom);
+        h.nom.setText((o.favori ? "⭐ " : "") + o.nom + (o.pretePar != null ? "  🤝" : ""));
         h.lieu.setText(card ? o.piece : o.piece + " › " + o.emplacement);
         show(h.img, o.photo);
         h.img.setBackgroundColor(tint(o.categorie));

@@ -5,6 +5,12 @@
         android:name="android.hardware.camera"
         android:required="false" />
 
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+
     <application
         android:allowBackup="true"
         android:label="Fin 7atitha ?"
@@ -25,6 +31,7 @@
         <activity android:name=".MainActivity" />
         <activity android:name=".FormActivity" />
         <activity android:name=".DetailActivity" />
+        <activity android:name=".SettingsActivity" />
 
     </application>
 

@@ -2,18 +2,20 @@
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent"
     android:layout_height="wrap_content" android:layout_marginBottom="12dp" app:cardBackgroundColor="@color/card"
-    app:cardCornerRadius="22dp" app:cardElevation="0dp" app:strokeWidth="0dp">
+    app:cardCornerRadius="24dp" app:cardElevation="0dp" app:strokeColor="@color/line" app:strokeWidth="1dp">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
         android:gravity="center_vertical" android:orientation="horizontal" android:padding="12dp">
         <com.google.android.material.imageview.ShapeableImageView android:id="@+id/img"
-            android:layout_width="60dp" android:layout_height="60dp" android:background="#DDE1FF"
+            android:layout_width="72dp" android:layout_height="72dp" android:background="#DDE1FF"
             app:shapeAppearanceOverlay="@style/Round" />
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
             android:layout_marginStart="14dp" android:orientation="vertical">
             <TextView android:id="@+id/nom" android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:textColor="@color/ink" android:textSize="17sp" android:textStyle="bold" />
             <TextView android:id="@+id/lieu" android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:layout_marginTop="2dp" android:textColor="@color/mut" android:textSize="14sp" />
         </LinearLayout>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingHorizontal="6dp" android:text="›"
+            android:textColor="@color/sun" android:textSize="28sp" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

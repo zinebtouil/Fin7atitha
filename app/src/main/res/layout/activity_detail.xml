@@ -16,12 +16,12 @@
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:orientation="vertical" android:padding="20dp">
             <com.google.android.material.imageview.ShapeableImageView android:id="@+id/img"
-                android:layout_width="match_parent" android:layout_height="240dp" android:background="#DDE1FF"
+                android:layout_width="match_parent" android:layout_height="260dp" android:background="#DDE1FF"
                 app:shapeAppearanceOverlay="@style/Round" android:contentDescription="Photo de l’objet" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp"
                 android:text="Où le trouver" android:textColor="@color/ink" android:textSize="20sp" android:textStyle="bold" />
-            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_marginTop="12dp" android:gravity="center_vertical">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:gravity="center_vertical" android:background="@drawable/card_bg" android:padding="16dp">
                 <TextView android:id="@+id/piece" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:background="@drawable/pill" android:backgroundTint="@color/sun" android:paddingHorizontal="18dp"
                     android:paddingVertical="10dp" android:textColor="@color/ink" android:textStyle="bold" />
@@ -31,6 +31,11 @@
                     android:background="@drawable/pill" android:backgroundTint="@color/blue" android:paddingHorizontal="18dp"
                     android:paddingVertical="10dp" android:textColor="#FFFFFF" android:textStyle="bold" />
             </LinearLayout>
+            <com.google.android.material.button.MaterialButton android:id="@+id/carte" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="🗺️  Voir sur la carte" android:visibility="gone" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/favorite" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="☆ Ajouter aux favoris" />
+            <TextView android:id="@+id/note" android:background="@drawable/card_bg" android:padding="16dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:textColor="@color/ink" android:visibility="gone" />
+            <TextView android:id="@+id/loanInfo" android:background="@drawable/card_bg" android:padding="16dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:textColor="@color/ink" android:visibility="gone" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/returned" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Marquer comme rendu" android:visibility="gone" />
             <TextView android:id="@+id/cat" android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:layout_marginTop="14dp" android:textColor="@color/mut" />
             <com.google.android.material.button.MaterialButton android:id="@+id/edit" android:layout_width="match_parent"
