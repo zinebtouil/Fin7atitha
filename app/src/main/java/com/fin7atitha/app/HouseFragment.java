@@ -23,12 +23,11 @@ import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 
 public class HouseFragment extends Fragment {
     public static String pendingRoom;
-    private static final List<String[]> custom = new ArrayList<>();
+    private final List<String[]> custom = new ArrayList<>();
     private static final String[][] DEF = {
             {"Salon", "🛋️"}, {"Cuisine", "🍳"}, {"Salle de bain", "🛁"}, {"Chambre", "🛏️"}, {"Bureau", "💻"}};
     private static final String[] EMOJIS = {"🚪", "🧺", "🌿", "🚗", "📦", "🧸", "👗", "📚", "🛠️", "🍽️"};
@@ -115,6 +114,10 @@ public class HouseFragment extends Fragment {
     private void draw() {
         Context c = requireContext();
         plan.removeAllViews();
+        // Les pièces ajoutées sont lues dans la base.
+        custom.clear();
+        List<String[]> toutes = db.pieces();
+        custom.addAll(toutes.subList(Db.PIECES.length, toutes.size()));
         LinearLayout r1 = row(dp(230));
         r1.addView(tile(DEF[0], false));
         LinearLayout colonne = new LinearLayout(c);
@@ -159,8 +162,7 @@ public class HouseFragment extends Fragment {
                 .setTitle("Supprimer « " + nom + " » ?")
                 .setNegativeButton("Annuler", null)
                 .setPositiveButton("Supprimer", (d, w) -> {
-                    Iterator<String[]> it = custom.iterator();
-                    while (it.hasNext()) if (it.next()[0].equals(nom)) it.remove();
+                    db.supprimerPiece(nom);
                     if (nom.equals(sel)) sel = null;
                     draw();
                 }).show();
@@ -197,7 +199,7 @@ public class HouseFragment extends Fragment {
                         Toast.makeText(c, "Cette pièce existe déjà", Toast.LENGTH_SHORT).show();
                     } else {
                         String em = ((Chip) g.findViewById(g.getCheckedChipId())).getText().toString();
-                        custom.add(new String[]{n, em});
+                        db.ajouterPiece(n, em);
                         sel = n;
                         draw();
                     }
